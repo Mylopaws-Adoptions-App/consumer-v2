@@ -1,3 +1,5 @@
+import '@/styles/global.css';
+
 import FontProvider from '@/providers/font.provider';
 import { SplashScreen, Stack } from 'expo-router';
 SplashScreen.preventAutoHideAsync();
