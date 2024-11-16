@@ -18,13 +18,13 @@ export const MylopawsTextButton: React.FC<MylopawsTextButtonProps> = ({
   isLoading = false,
   variant = 'primary',
   className,
-  disabled,
+  disabled = false,
   ...props
 }) => {
   const isLinkVariant = variant === 'link' || variant === 'permalink';
 
   const baseStyles = cn(
-    'flex-row items-center justify-center',
+    'flex flex-row items-center justify-center gap-2',
     !isLinkVariant && 'w-full h-14 rounded-2xl'
   );
 
@@ -56,16 +56,15 @@ export const MylopawsTextButton: React.FC<MylopawsTextButtonProps> = ({
       disabled={disabled || isLoading}
       {...props}
     >
-      {isLoading ? (
+      {isLoading && (
         <ActivityIndicator
           color={isLinkVariant || variant === 'outline' ? '#primary' : '#fff'}
           size="small"
         />
-      ) : (
-        <Text className={cn('text-base font-semibold', textStyles[variant])}>
-          {title}
-        </Text>
       )}
+      <Text className={cn('text-base font-semibold', textStyles[variant])}>
+        {title}
+      </Text>
     </TouchableOpacity>
   );
 };
