@@ -3,7 +3,7 @@ import { useFonts } from 'expo-font';
 import { SplashScreen } from 'expo-router';
 import { fontFiles } from '@/utils/fonts';
 
-const FontProvider = ({ children }: { children: React.ReactNode }) => {
+export function FontProvider({ children }: { children: React.ReactNode }) {
   const [fontsLoaded] = useFonts(fontFiles);
 
   useEffect(() => {
@@ -17,6 +17,4 @@ const FontProvider = ({ children }: { children: React.ReactNode }) => {
   }
 
   return children;
-};
-
-export default FontProvider;
+}
