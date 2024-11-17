@@ -19,6 +19,11 @@ import exclamationFilled from '@/assets/icons/exclamation-filled.svg';
 import trash from '@/assets/icons/trash.svg';
 import trolley from '@/assets/icons/trolley.svg';
 import videoPlay from '@/assets/icons/video-play.svg';
+import marketFilled from '@/assets/icons/market-filled.svg';
+import ordersFilled from '@/assets/icons/orders-filled.svg';
+import pawsFilled from '@/assets/icons/paws-filled.svg';
+import chatFilled from '@/assets/icons/chat-filled.svg';
+import profileFilled from '@/assets/icons/profile-filled.svg';
 
 export const icons = {
   add,
@@ -42,6 +47,11 @@ export const icons = {
   videoPlay,
   orders,
   exclamationFilled,
+  marketFilled,
+  ordersFilled,
+  pawsFilled,
+  chatFilled,
+  profileFilled,
 };
 
 export default icons;
