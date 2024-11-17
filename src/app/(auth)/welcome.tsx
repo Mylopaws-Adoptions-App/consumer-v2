@@ -2,7 +2,6 @@ import { Image, Text, View } from 'react-native';
 import React from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import images from '@/constants/images';
-import MylopawsText from '@/components/ui/mylopaws-text';
 import { MylopawsTextButton } from '@/components/ui/text-button';
 import { router } from 'expo-router';
 
