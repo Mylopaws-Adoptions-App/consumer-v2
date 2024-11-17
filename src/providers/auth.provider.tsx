@@ -1,0 +1,19 @@
+import { tokenCache } from '@/store/auth';
+import { ClerkProvider, ClerkLoaded } from '@clerk/clerk-expo';
+import React from 'react';
+
+const publishableKey = process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY!;
+
+if (!publishableKey) {
+  throw new Error(
+    'Missing Publishable Key. Please set EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY in your .env'
+  );
+}
+
+export function AuthProvider({ children }: { children: React.ReactNode }) {
+  return (
+    <ClerkProvider tokenCache={tokenCache} publishableKey={publishableKey}>
+      <ClerkLoaded>{children}</ClerkLoaded>
+    </ClerkProvider>
+  );
+}
