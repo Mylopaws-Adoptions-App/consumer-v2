@@ -1,10 +1,6 @@
-import { View, Text } from 'react-native';
 import React from 'react';
+import { Redirect } from 'expo-router';
 
 export default function ProtectedIndex() {
-  return (
-    <View>
-      <Text>ProtectedIndex</Text>
-    </View>
-  );
+  return <Redirect href="/mart" />;
 }
