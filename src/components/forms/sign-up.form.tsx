@@ -11,8 +11,11 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { preferredOptionsLabels } from '@/constants/labels';
 import { cn } from '@/lib/tw-utils';
 import { OtpInputForm } from './otp-input.form';
+import { ClerkAPIError } from '@clerk/types';
+import { isClerkAPIResponseError, useSignUp } from '@clerk/clerk-expo';
 
 export function SignupForm() {
+  const { isLoaded, signUp, setActive } = useSignUp();
   const [showOtpForm, setShowOtpForm] = useState(false);
   const form = useForm<SignupFormData>({
     resolver: zodResolver(signupFormSchema),
@@ -22,24 +25,66 @@ export function SignupForm() {
       preference: undefined,
     },
   });
+
+  // Submit Function for Signup Form
   const onSubmit = async (data: SignupFormData) => {
     try {
-      await new Promise((resolve) => setTimeout(resolve, 2000));
-      console.log('Form submitted:', data);
+      if (!isLoaded && !signUp) return;
+      await signUp.create({
+        phoneNumber: data.phone,
+        firstName: data.name,
+      });
+      await signUp.preparePhoneNumberVerification();
       setShowOtpForm(true);
     } catch (error) {
+      if (isClerkAPIResponseError(error)) {
+        if (error.errors.some((val) => val.code === 'form_identifier_exists')) {
+          form.setError('phone', {
+            message: 'That phone number is taken. Please try another.',
+          });
+        }
+        console.log('Clerk Error', JSON.stringify(error, null, 4));
+        return;
+      }
       console.error('Submission error:', error);
     }
   };
+
+  async function handleVerification(code: string) {
+    try {
+      if (!isLoaded && !signUp) return;
+      const signInAttempt = await signUp.attemptPhoneNumberVerification({
+        code,
+      });
+      if (signInAttempt.status === 'complete') {
+        await setActive({ session: signInAttempt.createdSessionId });
+
+        router.push('/');
+      } else {
+        console.error(signInAttempt);
+      }
+    } catch (err) {
+      console.error('Error:', JSON.stringify(err, null, 2));
+    }
+    console.log(code);
+    setShowOtpForm(false);
+  }
+
+  async function handleResendOtpCode() {
+    try {
+      if (!isLoaded && !signUp) return;
+      await signUp.preparePhoneNumberVerification();
+    } catch (error) {
+      console.error('Submission error:', error);
+    }
+  }
+
   const preferenceSelectionError = form.getFieldState('preference').error;
   if (showOtpForm) {
     return (
       <OtpInputForm
-        onSubmit={function (code: string): void {
-          console.log(code);
-          setShowOtpForm(false);
-        }}
-        // enableTimer={false}
+        onSubmit={handleVerification}
+        handleResend={handleResendOtpCode}
       />
     );
   }

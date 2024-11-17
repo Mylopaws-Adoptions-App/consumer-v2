@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text } from 'react-native';
+import { View, Text, Alert } from 'react-native';
 import { useForm } from 'react-hook-form';
 import { TextInputFormField } from '@/components/ui/text-input-form-field';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -9,8 +9,11 @@ import { LoginFormData, loginFormSchema } from '@/lib/zod';
 import { router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { OtpInputForm } from './otp-input.form';
+import { isClerkAPIResponseError, useSignIn } from '@clerk/clerk-expo';
+import { PhoneCodeFactor, SignInFirstFactor } from '@clerk/types';
 
 export function LoginForm() {
+  const { isLoaded, signIn, setActive } = useSignIn();
   const [showOtpForm, setShowOtpForm] = useState(false);
   const form = useForm<LoginFormData>({
     resolver: zodResolver(loginFormSchema),
@@ -20,23 +23,79 @@ export function LoginForm() {
   });
   const onSubmit = async (data: LoginFormData) => {
     try {
-      await new Promise((resolve) => setTimeout(resolve, 2000));
-      console.log('Form submitted:', data);
-      setShowOtpForm(true);
+      if (!isLoaded && !signIn) return;
+      const { supportedFirstFactors } = await signIn.create({
+        identifier: data.phone,
+      });
+
+      // Filter the returned array to find the 'phone_code' entry
+      const isPhoneCodeFactor = (
+        factor: SignInFirstFactor
+      ): factor is PhoneCodeFactor => {
+        return factor.strategy === 'phone_code';
+      };
+      const phoneCodeFactor = supportedFirstFactors?.find(isPhoneCodeFactor);
+
+      if (phoneCodeFactor) {
+        const { phoneNumberId } = phoneCodeFactor;
+
+        // Send the OTP code to the user
+        await signIn.prepareFirstFactor({
+          strategy: 'phone_code',
+          phoneNumberId,
+        });
+
+        setShowOtpForm(true);
+      }
     } catch (error) {
+      if (isClerkAPIResponseError(error)) {
+        if (
+          error.errors.some((val) => val.code === 'form_identifier_not_found')
+        ) {
+          form.setError('phone', {
+            message: "Couldn't find your account.",
+          });
+        }
+        console.log('Clerk Error', JSON.stringify(error, null, 4));
+        return;
+      }
       console.error('Submission error:', error);
     }
   };
-  if (showOtpForm) {
-    return (
-      <OtpInputForm
-        onSubmit={function (code: string): void {
-          console.log(code);
+
+  async function handleVerification(code: string) {
+    try {
+      if (!isLoaded && !signIn) return;
+      const signInAttempt = await signIn.attemptFirstFactor({
+        strategy: 'phone_code',
+        code,
+      });
+
+      if (signInAttempt.status === 'complete') {
+        await setActive({ session: signInAttempt.createdSessionId });
+
+        router.push('/');
+      } else {
+        console.error(signInAttempt);
+      }
+    } catch (error) {
+      if (isClerkAPIResponseError(error)) {
+        if (error.errors.some((val) => val.code === 'form_code_incorrect')) {
           setShowOtpForm(false);
-        }}
-        // enableTimer={false}
-      />
-    );
+          Alert.alert(
+            'Incorrct OTP',
+            'Please Enter the OTP that you recieved in your SMS'
+          );
+        }
+        console.log('Clerk Error', JSON.stringify(error, null, 4));
+        return;
+      }
+      throw error;
+    }
+  }
+
+  if (showOtpForm) {
+    return <OtpInputForm onSubmit={handleVerification} />;
   }
   return (
     <SafeAreaView>

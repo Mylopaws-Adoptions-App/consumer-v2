@@ -10,9 +10,11 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 export function OtpInputForm({
   onSubmit,
+  handleResend,
   enableTimer = true,
 }: {
   onSubmit: (code: string) => void;
+  handleResend?: () => Promise<void>;
   enableTimer?: boolean;
 }) {
   const [timer, setTimer] = useState<number>(180);
@@ -61,11 +63,10 @@ export function OtpInputForm({
   }, [timer, enableTimer]);
 
   // Function to handle OTP resend
-  const handleResendOtp = () => {
+  const handleResendOtp = async () => {
     setTimer(180); // Reset the timer to 3 minutes
-    setIsTimerActive(true); // Enable the timer again
-    console.log('Resend OTP triggered');
-    // You can call your backend/API here to resend the OTP
+    setIsTimerActive(true);
+    await handleResend?.();
   };
 
   return (
@@ -104,7 +105,7 @@ export function OtpInputForm({
             <MylopawsTextButton
               title="Resend OTP"
               variant="link"
-              onPress={handleResendOtp}
+              onPress={handleResend && handleResendOtp}
               className="mt-4"
             />
           )}
