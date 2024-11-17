@@ -3,31 +3,35 @@
 @tailwind utilities;
 
 :root {
-    --primary: hsla(325, 61%, 25%, 1);
-    --primaryForeGround: hsla(0, 0%, 100%, 1);
-    
-    --secondaryBlue: hsla(177, 63%, 78%, 1);
-    --secondaryBlueForeground: hsla(0, 0%, 0%, 1);
-    --secondaryYellow: hsla(49, 99%, 71%, 1);
-    --secondaryYellowForeground: hsla(0, 0%, 0%, 1);
-    --secondaryGreen: hsla(154, 72%, 44%, 1);
-    --secondaryGreenForeground: hsla(0, 0%, 100%, 1);
+  --primary: hsla(325, 61%, 25%, 1);
+  --primaryForeGround: hsla(0, 0%, 100%, 1);
 
-    --accent: hsla(325, 61%, 25%, 0.1);
-    --accentForeground: hsla(0, 0%, 0%, 1);
-    --success:  hsla(154, 72%, 44%, 1);
-    --successForeground: hsla(0, 0%, 100%, 1);
-    --warning: hsla(27, 100%, 46%, 1);
-    --warningForeground: hsla(0, 0%, 100%, 1);
-    --error: hsla(352, 59%, 47%, 1);
-    --errorForeground: hsla(0, 0%, 100%, 1);
+  --secondaryBlue: hsla(177, 63%, 78%, 1);
+  --secondaryBlueForeground: hsla(0, 0%, 31%, 1);
+  --secondaryYellow: hsla(49, 99%, 71%, 1);
+  --secondaryYellowForeground: hsla(0, 0%, 31%, 1);
+  --secondaryGreen: hsla(154, 72%, 44%, 1);
+  --secondaryGreenForeground: hsla(0, 0%, 31%, 1);
+  --secondaryOlive: hsla(80, 54%, 70%);
+  --secondaryOliveForeground: hsla(0, 0%, 31%, 1);
+  --secondaryAqua: hsla(177, 99%, 27%);
+  --secondaryAquaForeground: hsla(0, 0%, 100%, 1);
 
-    --disabledUltraLight: hsla(0, 0%, 87%, 1);
-    --disabledUltraLightForeground: hsla(0, 0%, 0%, 1);
-    --disabledLight: hsla(0, 0%, 78%, 1);
-    --disabledLightForeground: hsla(0, 0%, 0%, 1);
-    --disabledMedium: hsla(0, 0%, 63%, 1);
-    --disabledMediumForeground: hsla(0, 0%, 0%, 1);
-    --disabledDark: hsla(0, 0%, 51%, 1);
-    --disabledDarkForeground: hsla(0, 0%, 0%, 1);
-} 
+  --accent: hsla(325, 61%, 25%, 0.1);
+  --accentForeground: hsla(0, 0%, 0%, 1);
+  --success: hsla(154, 72%, 44%, 1);
+  --successForeground: hsla(0, 0%, 100%, 1);
+  --warning: hsla(27, 100%, 46%, 1);
+  --warningForeground: hsla(0, 0%, 100%, 1);
+  --error: hsla(352, 59%, 47%, 1);
+  --errorForeground: hsla(0, 0%, 100%, 1);
+
+  --disabledUltraLight: hsla(0, 0%, 87%, 1);
+  --disabledUltraLightForeground: hsla(0, 0%, 0%, 1);
+  --disabledLight: hsla(0, 0%, 78%, 1);
+  --disabledLightForeground: hsla(0, 0%, 0%, 1);
+  --disabledMedium: hsla(0, 0%, 63%, 1);
+  --disabledMediumForeground: hsla(0, 0%, 0%, 1);
+  --disabledDark: hsla(0, 0%, 51%, 1);
+  --disabledDarkForeground: hsla(0, 0%, 0%, 1);
+}

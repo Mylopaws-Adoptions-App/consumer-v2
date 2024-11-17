@@ -23,6 +23,14 @@ const config: Config = {
           DEFAULT: 'var(--secondaryGreen)',
           foreground: 'var(--secondaryGreenForeground)',
         },
+        'secondary-olive': {
+          DEFAULT: 'var(--secondaryOlive)',
+          foreground: 'var(--secondaryOliveForeground)',
+        },
+        'secondary-aqua': {
+          DEFAULT: 'var(--secondaryAqua)',
+          foreground: 'var(--secondaryAquaForeground)',
+        },
         accent: {
           DEFAULT: 'var(--accent)',
           foreground: 'var(--accentForeground)',
