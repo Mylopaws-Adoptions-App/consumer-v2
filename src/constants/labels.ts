@@ -21,3 +21,13 @@ export const preferredOptionsLabels = {
     avatarBackgroundTheme: 'bg-secondary-green',
   },
 };
+
+export const days = [
+  'Sunday',
+  'Monday',
+  'Tuesday',
+  'Wednesday',
+  'Thursday',
+  'Friday',
+  'Saturday',
+];

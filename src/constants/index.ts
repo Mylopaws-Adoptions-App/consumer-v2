@@ -1,3 +1,4 @@
+import { HrefOutputParams } from 'expo-router';
 import images from './images';
 
 export const martTabCtas = {
@@ -38,3 +39,47 @@ export const martTabCtas = {
     avatarImage: images.petExperiencesAvatar,
   },
 };
+
+export const travelCategories: Record<
+  string,
+  { value: string; label: string; route: HrefOutputParams['pathname'] }
+> = {
+  intracity: {
+    value: 'intracity',
+    label: 'Intracity',
+    route: '/travel',
+  },
+  outStation: {
+    value: 'out-station',
+    label: 'Out Station',
+    route: '/travel/out-station',
+  },
+  trains: {
+    value: 'trains',
+    label: 'Trains',
+    route: '/travel/trains',
+  },
+  flights: {
+    value: 'flights',
+    label: 'Flights',
+    route: '/travel/flights',
+  },
+};
+
+export const myPets = [
+  {
+    id: 'doggo',
+    profileImageUrl:
+      'https://cdn.pixabay.com/photo/2018/05/17/20/57/dog-3409663_960_720.jpg',
+  },
+  {
+    id: 'eagly',
+    profileImageUrl:
+      'https://cdn.pixabay.com/photo/2014/11/29/19/33/bald-eagle-550804_960_720.jpg',
+  },
+  {
+    id: 'catty',
+    profileImageUrl:
+      'https://cdn.pixabay.com/photo/2020/05/17/20/21/cat-5183427_960_720.jpg',
+  },
+];

@@ -11,6 +11,7 @@ type MylopawsTextButtonProps = TouchableOpacityProps & {
   title: string;
   isLoading?: boolean;
   variant?: 'primary' | 'outline' | 'link' | 'permalink';
+  textClasses?: string;
 };
 
 export const MylopawsTextButton: React.FC<MylopawsTextButtonProps> = ({
@@ -62,7 +63,13 @@ export const MylopawsTextButton: React.FC<MylopawsTextButtonProps> = ({
           size="small"
         />
       )}
-      <Text className={cn('text-base font-semibold', textStyles[variant])}>
+      <Text
+        className={cn(
+          'text-base font-semibold',
+          textStyles[variant],
+          props.textClasses
+        )}
+      >
         {title}
       </Text>
     </TouchableOpacity>

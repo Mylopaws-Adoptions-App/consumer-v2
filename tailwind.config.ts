@@ -11,6 +11,22 @@ const config: Config = {
           DEFAULT: 'var(--primary)',
           foreground: 'var(--primaryForeGround)',
         },
+        accent: {
+          DEFAULT: 'var(--accent)',
+          foreground: 'var(--accentForeground)',
+        },
+        success: {
+          DEFAULT: 'var(--success)',
+          foreground: 'var(--successForeground)',
+        },
+        warning: {
+          DEFAULT: 'var(--warning)',
+          foreground: 'var(--warningForeground)',
+        },
+        error: {
+          DEFAULT: 'var(--error)',
+          foreground: 'var(--errorForeground)',
+        },
         'secondary-blue': {
           DEFAULT: 'var(--secondaryBlue)',
           foreground: 'var(--secondaryBlueForeground)',
@@ -30,22 +46,6 @@ const config: Config = {
         'secondary-aqua': {
           DEFAULT: 'var(--secondaryAqua)',
           foreground: 'var(--secondaryAquaForeground)',
-        },
-        accent: {
-          DEFAULT: 'var(--accent)',
-          foreground: 'var(--accentForeground)',
-        },
-        success: {
-          DEFAULT: 'var(--success)',
-          foreground: 'var(--successForeground)',
-        },
-        warning: {
-          DEFAULT: 'var(--warning)',
-          foreground: 'var(--warningForeground)',
-        },
-        error: {
-          DEFAULT: 'var(--error)',
-          foreground: 'var(--errorForeground)',
         },
         'disabled-ultra-light': {
           DEFAULT: 'var(--disabledUltraLight)',
