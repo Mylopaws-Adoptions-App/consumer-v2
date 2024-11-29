@@ -11,14 +11,17 @@ export default function LocationSelector({
   containerClassName,
   placeholder,
   onLocationSelectConfirm,
+  location,
 }: {
   children?: React.ReactNode;
   placeholder?: string;
   containerClassName?: string;
+  location?: PlaceDetails;
   onLocationSelectConfirm?: (location: PlaceDetails) => void;
 }) {
-  const [selectedPlaceDetails, setSelectedPlaceDetails] =
-    useState<PlaceDetails>();
+  const [selectedPlaceDetails, setSelectedPlaceDetails] = useState<
+    PlaceDetails | undefined
+  >(location);
   const [dialogOpen, setDialogOpen] = useState(false);
 
   const showLocationSelector = () => {
@@ -74,3 +77,5 @@ export default function LocationSelector({
     </View>
   );
 }
+
+const x = '320';
