@@ -1,5 +1,5 @@
 import React from 'react';
-import { LoginForm } from '@/components/forms/login.form';
+import { LoginForm } from '@/components/forms/auth/login.form';
 
 export default function LoginPage() {
   return <LoginForm />;
