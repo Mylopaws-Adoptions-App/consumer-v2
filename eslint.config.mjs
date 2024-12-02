@@ -10,7 +10,7 @@ export default [
   { languageOptions: { globals: globals.browser } },
   pluginJs.configs.recommended,
   ...tseslint.configs.recommended,
-  pluginReact.configs.flat.recommended,
+  pluginReact.configs.flat?.recommended,
   prettierConfig,
   {
     files: ['babel.config.js', 'metro.config.js', 'tailwind.config.ts'],
@@ -27,7 +27,6 @@ export default [
     plugins: { prettier: prettierPlugin },
     rules: {
       'react/react-in-jsx-scope': 'off',
-      'no-unused-vars': 'warn',
       'react-native/no-inline-styles': 'off',
       'prettier/prettier': 'error',
     },
