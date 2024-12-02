@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, FlatList, TouchableOpacity } from 'react-native';
 import { days } from '@/constants/labels';
 import { cn } from '@/lib/tw-utils';
-import { useDatePickerStore } from '@/store/use-date-picker-store';
+import { useDatePickerStore } from '@/store/date-picker.store';
 
 interface DatePickerProps {
   value?: Date;

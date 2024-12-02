@@ -1,4 +1,4 @@
-import { tokenCache } from '@/store/auth';
+import { tokenCache } from '@/store/auth.store';
 import { ClerkProvider, ClerkLoaded } from '@clerk/clerk-expo';
 import React from 'react';
 
