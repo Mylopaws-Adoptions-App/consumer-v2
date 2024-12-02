@@ -1,160 +1,134 @@
-import queryString from 'query-string';
+/**
+ * @file src/api/googlePlaces.ts
+ * @description Google Places API service layer using axios
+ */
 
-const BASE_URL = 'https://maps.googleapis.com/maps/api/place';
+import axios, { AxiosError } from 'axios';
+import { v4 as uuidv4 } from 'uuid';
+import type {
+  AutocompleteParams,
+  PlacePrediction,
+  PlaceDetails,
+  LatLng,
+} from '../types/places.types';
+import 'react-native-get-random-values';
 
-export interface Query {
-  language: string;
-  key: string;
-  types:
-    | 'address'
-    | 'geocode'
-    | '(cities)'
-    | 'establishment'
-    | 'geocode|establishment';
-  components?: string;
-  radius?: string;
-  lat?: number;
-  lng?: number;
-  strictBounds?: boolean;
+const GOOGLE_MAPS_API_KEY = process.env.EXPO_PUBLIC_PLACES_API_KEY;
+if (!GOOGLE_MAPS_API_KEY) {
+  throw new Error('Missing API KEY for Google Places');
 }
 
-export interface GoogleLocationDetailResult {
-  adr_address: string;
-  formatted_address: string;
-  icon: string;
-  id: string;
-  name: string;
-  place_id: string;
-  scope: string;
-  reference: string;
-  url: string;
-  utc_offset: number;
-  vicinity: string;
-  types: string[];
-  geometry: {
-    location: {
-      lat: number;
-      lng: number;
-    };
-    viewport: {
-      [type: string]: {
-        lat: number;
-        lng: number;
-      };
-    };
-  };
-  address_components: Array<{
-    long_name: string;
-    short_name: string;
-    types: string[];
-  }>;
-}
-
-export interface GoogleLocationResult {
-  description: string;
-  id: string;
-  matched_substrings: Array<{
-    length: number;
-    offset: number;
-  }>;
-  place_id: string;
-  reference: string;
-  structured_formatting: {
-    main_text: string;
-    secondary_text: string;
-    main_text_matched_substrings: Array<{
-      length: number;
-    }>;
-  };
-  terms: Array<{
-    offset: number;
-    value: string;
-  }>;
-  types: string[];
-}
-
-interface NormalizeQuery {
-  language: string;
-  key: string;
-  types:
-    | 'address'
-    | 'geocode'
-    | '(cities)'
-    | 'establishment'
-    | 'geocode|establishment';
-  components?: string;
-  radius?: string;
-  location?: string;
-  strictBounds?: boolean;
-}
-
-const normalizeQuery = (query: Query): NormalizeQuery => {
-  const { lat, lng, ...rest } = query;
-
-  // The latitude/longitude around which to retrieve place information. This must be specified as latitude,longitude.
-  let location;
-
-  // If one of the value is provide lat/lng both must be there
-  if ((lat && !lng) || (lng && !lat)) {
-    throw new Error('Query: Location must have both lat & lng');
-  }
-
-  if (lat && lng) {
-    location = `${lat},${lng}`;
-  }
-
-  return {
-    ...rest,
-    location,
-  };
+/** Bangalore and Mysore boundaries */
+const BANGALORE = {
+  lat: 12.967929384545318,
+  lng: 77.59182943285902,
+  radius: 40000, // 40km
 };
 
-export class GoogleService {
-  public static async search(
-    term: string,
-    query: Query,
-    proxyUrl?: string
-  ): Promise<{
-    predictions: GoogleLocationResult[];
-    status: string;
-  }> {
-    const url = `${BASE_URL}/autocomplete/json?&input=${encodeURIComponent(
-      term
-    )}&${queryString.stringify({ ...normalizeQuery(query) })}${
-      query.strictBounds ? '&strictbounds' : ''
-    }`;
+const googleMapsPlacesApi = axios.create({
+  baseURL: 'https://maps.googleapis.com/maps/api',
+  params: {
+    key: GOOGLE_MAPS_API_KEY,
+  },
+  timeout: 1000,
+  timeoutErrorMessage: 'Someting WOng',
+  validateStatus: (status) => status >= 200 && status < 300,
+});
 
-    const _url = proxyUrl ? proxyUrl + url : url;
+/**
+ * Fetches place predictions for autocomplete
+ * @param params - Autocomplete request parameters
+ * @returns Promise with place predictions
+ */
+const getPlacePredictions = async (
+  params: AutocompleteParams
+): Promise<PlacePrediction[]> => {
+  try {
+    const sessionToken = uuidv4();
 
-    const res = await fetch(_url);
+    // Log full URL and params
+    const fullParams = {
+      input: params.input,
+      key: GOOGLE_MAPS_API_KEY,
+      sessiontoken: sessionToken,
+      components: 'country:in',
+      location: `${BANGALORE.lat},${BANGALORE.lng}`,
+      radius: BANGALORE.radius,
+      strictbounds: true,
+    };
 
-    if (!res.ok) {
-      throw new Error(res.statusText);
-    }
-
-    return res.json();
-  }
-
-  public static async searchDetails(
-    placeid: string,
-    query: Query
-  ): Promise<GoogleLocationDetailResult> {
-    const url = `${BASE_URL}/details/json?${queryString.stringify({
-      ...normalizeQuery(query),
-      placeid,
-    })}`;
-
-    const res = await fetch(url);
-
-    const resJson: {
+    const response = await googleMapsPlacesApi.get<{
+      predictions: PlacePrediction[];
       status: string;
-      result: GoogleLocationDetailResult;
-    } = await res.json();
+    }>('/place/autocomplete/json', {
+      params: fullParams,
+    });
 
-    if (!resJson.status) {
-      throw new Error(res.statusText);
-    }
-
-    return Promise.resolve(resJson.result);
+    return response.data.predictions;
+  } catch (error) {
+    if (error instanceof AxiosError)
+      console.error('API Error:', error.response?.data || error.message);
+    else console.error('UNKNOWN TYPE', error);
+    throw error;
   }
-}
+};
+
+/**
+ * Fetches detailed information about a place ny place Id
+ * @param placeId - Google Place ID
+ * @returns Promise with place details
+ */
+const getPlaceDetails = async (
+  placeId: string
+): Promise<PlaceDetails | undefined> => {
+  try {
+    const response = await googleMapsPlacesApi.get('/place/details/json', {
+      params: {
+        place_id: placeId,
+        fields: 'formatted_address,name,geometry,place_id',
+      },
+    });
+    return response.data?.result as PlaceDetails;
+  } catch (error) {
+    console.error('Error fetching place details by place_id:', error);
+    return undefined;
+  }
+};
+
+/**
+ * Fetches detailed information about a place by LatLng
+ * @param location - LatLng
+ * @returns Promise with place details
+ */
+const getPlaceDetailsByLatLng = async (
+  location: LatLng
+): Promise<PlaceDetails | undefined> => {
+  try {
+    // First get place_id via reverse geocoding
+    const geocodeResponse = await googleMapsPlacesApi('/geocode/json', {
+      params: {
+        latlng: `${location.lat},${location.lng}`,
+        fields: 'formatted_address,geometry,place_id,name',
+      },
+    });
+    if (!geocodeResponse.data) return;
+
+    const { place_id, formatted_address, geometry, name } =
+      geocodeResponse.data.results[0];
+    return {
+      place_id,
+      formatted_address,
+      geometry,
+      name: name ?? geocodeResponse.data?.plus_code?.compound_code,
+    };
+  } catch (error) {
+    console.error('Error fetching place details by coordinates:', error);
+    return undefined;
+  }
+};
+
+export const GoogleMapsPlacesService = {
+  getPlaceDetails,
+  getPlacePredictions,
+  getPlaceDetailsByLatLng,
+};
