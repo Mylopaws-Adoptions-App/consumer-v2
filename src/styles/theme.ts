@@ -1,5 +1,3 @@
-import { type Config } from 'tailwindcss';
-
 export const theme = {
   colors: {
     // Primary

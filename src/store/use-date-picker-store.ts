@@ -1,4 +1,3 @@
-// stores/useDatePickerStore.ts
 import { create } from 'zustand';
 
 interface DatePickerState {
@@ -19,7 +18,7 @@ interface DatePickerState {
   get highlightedDays(): Date[];
 }
 
-export const useDatePickerStore = create<DatePickerState>((set, get) => ({
+export const useDatePickerStore = create<DatePickerState>((set) => ({
   isOpen: false,
   selected: undefined,
   minDate: undefined,

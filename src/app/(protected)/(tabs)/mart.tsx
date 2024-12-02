@@ -15,7 +15,7 @@ export default function mart() {
               <Text className="text-[35px] font-semibold">Mart</Text>
             </View>
           }
-          renderItem={({ index, item }) => {
+          renderItem={({ item }) => {
             return (
               <TouchableOpacity
                 onPress={() => {

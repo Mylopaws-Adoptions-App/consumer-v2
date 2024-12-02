@@ -11,7 +11,6 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { preferredOptionsLabels } from '@/constants/labels';
 import { cn } from '@/lib/tw-utils';
 import { OtpInputForm } from './otp-input.form';
-import { ClerkAPIError } from '@clerk/types';
 import { isClerkAPIResponseError, useSignUp } from '@clerk/clerk-expo';
 
 export function SignupForm() {

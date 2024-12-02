@@ -4,6 +4,7 @@ import {
   Easing,
   StyleSheet,
   Text,
+  TextStyle,
   TouchableOpacity,
   View,
 } from 'react-native';
@@ -14,7 +15,7 @@ type TProps = {
   onColor?: string;
   offColor?: string;
   label?: string;
-  labelStyle?: any;
+  labelStyle?: TextStyle;
 };
 
 const styles = StyleSheet.create({
@@ -58,7 +59,9 @@ export const Switch: React.FC<TProps> = ({
   const [isEnabled, setIsEnabled] = useState(false);
 
   useEffect(() => {
-    value && setIsEnabled(value);
+    if (value) {
+      setIsEnabled(value);
+    }
   }, [value]);
 
   const toggleSwitch = () => {
