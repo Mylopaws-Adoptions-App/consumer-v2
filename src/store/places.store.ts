@@ -4,12 +4,12 @@
  */
 
 import { create } from 'zustand';
-import { GoogleMapsPlacesService } from '../data/places.service';
+import { GoogleMapsPlacesService } from '@/data/places.service';
 import type {
   PlacePrediction,
   PlaceDetails,
   LatLng,
-} from '../types/places.types';
+} from '@/types/places.types';
 
 interface PlacesState {
   searchTerm: string;

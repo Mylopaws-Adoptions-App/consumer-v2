@@ -10,7 +10,7 @@ import type {
   PlacePrediction,
   PlaceDetails,
   LatLng,
-} from '../types/places.types';
+} from '@/types/places.types';
 import 'react-native-get-random-values';
 
 const GOOGLE_MAPS_API_KEY = process.env.EXPO_PUBLIC_PLACES_API_KEY;

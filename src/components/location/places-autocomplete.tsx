@@ -16,12 +16,12 @@ import {
   TouchableOpacity,
   TouchableWithoutFeedback,
 } from 'react-native';
-import { usePlacesStore } from '../../store/places.store';
-import { getCurrentLocation } from '../../lib/places.utils';
+import { usePlacesStore } from '@/store/places.store';
+import { getCurrentLocation } from '@/lib/places.utils';
 import type {
   PlacePrediction,
   PlacesAutocompleteProps,
-} from '../../types/places.types';
+} from '@/types/places.types';
 import { XIcon } from 'lucide-react-native';
 
 export const PlacesAutocomplete: React.FC<PlacesAutocompleteProps> = ({

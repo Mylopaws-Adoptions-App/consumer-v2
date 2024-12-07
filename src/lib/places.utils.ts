@@ -4,7 +4,7 @@
  */
 
 import * as Location from 'expo-location';
-import type { LatLng } from '../types/places.types';
+import type { LatLng } from '@/types/places.types';
 
 /**
  * Checks if coordinates are within Bangalore or Mysore bounds
