@@ -3,6 +3,7 @@ import { Text, View } from 'react-native';
 import { SvgProps } from 'react-native-svg';
 
 import { icons } from '@/constants/icons';
+import { cn } from '@/lib/tw-utils';
 
 const TabIcon = (props: {
   icon: React.FC<SvgProps>;
@@ -11,14 +12,19 @@ const TabIcon = (props: {
   title: string;
 }) => (
   <View
-    className={`flex flex-col w-[80px] h-[36px] justify-end items-center rounded-full`}
+    className={cn(
+      'flex flex-col w-[80px] h-[36px] justify-end items-center rounded-full',
+      props.focused && 'scale-105'
+    )}
   >
     {props.focused && props.focussedIcon ? (
       <props.focussedIcon />
     ) : (
       <props.icon color="black" />
     )}
-    <Text>{props.title}</Text>
+    <Text className={cn('text-black', props.focused && 'text-primary')}>
+      {props.title}
+    </Text>
   </View>
 );
 
@@ -31,8 +37,10 @@ export default function MainTabLayout() {
         tabBarInactiveTintColor: 'white',
         tabBarHideOnKeyboard: true,
         tabBarShowLabel: false,
+        tabBarIconStyle: {},
         tabBarStyle: {
-          height: 70,
+          paddingHorizontal: 12,
+          height: 80,
           width: 'auto',
           paddingBottom: 0,
           paddingTop: 20,

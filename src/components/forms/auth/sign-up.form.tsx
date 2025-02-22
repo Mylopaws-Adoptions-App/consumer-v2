@@ -136,7 +136,7 @@ export function SignupForm() {
                       shadowColor: '#000',
                     }}
                     className={cn(
-                      'bg-white shadow-xl flex flex-col items-center justify-center size-[115px] rounded-2xl gap-3',
+                      'bg-white shadow-sm flex flex-col items-center justify-center size-[115px] rounded-2xl gap-3',
                       isSelected && 'border-primary border-2'
                     )}
                   >

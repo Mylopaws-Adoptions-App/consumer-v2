@@ -3,10 +3,11 @@ import React from 'react';
 import { martTabCtas } from '@/constants';
 import { cn } from '@/lib/tw-utils';
 import { RelativePathString, router } from 'expo-router';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function mart() {
   return (
-    <View>
+    <SafeAreaView>
       <View className="mx-3">
         <FlatList
           data={Object.values(martTabCtas)}
@@ -62,6 +63,6 @@ export default function mart() {
           }}
         />
       </View>
-    </View>
+    </SafeAreaView>
   );
 }

@@ -28,7 +28,6 @@ export function TimePicker({
     return date;
   })(),
 }: TimePickerProps) {
-  // Generate time slots between start and end time
   const generateTimeSlots = React.useCallback(() => {
     const slots: Date[] = [];
     const current = new Date(startTime);
@@ -42,19 +41,16 @@ export function TimePicker({
     return slots;
   }, [startTime, endTime, interval]);
 
-  // Memoize time slots to prevent unnecessary recalculations
   const timeSlots = React.useMemo(
     () => generateTimeSlots(),
     [generateTimeSlots]
   );
 
-  // Function to check if a time slot is selected
   const isTimeSelected = (time: Date) => {
     if (!value) return false;
     return format(time, 'HH:mm') === format(value, 'HH:mm');
   };
 
-  // Organize time slots into rows of 3
   const organizeIntoRows = (slots: Date[]) => {
     const rows: Date[][] = [];
     for (let i = 0; i < slots.length; i += 3) {
@@ -66,18 +62,18 @@ export function TimePicker({
   const rows = organizeIntoRows(timeSlots);
 
   const handleTimeSelect = (time: Date) => {
-    // Create a new date that combines the current selected date with the new time
     const newDate = value ? new Date(value) : new Date();
     newDate.setHours(time.getHours(), time.getMinutes(), 0, 0);
     onChange?.(newDate);
   };
 
   return (
-    <View className={cn('flex flex-col max-h-[40%]', className)}>
+    <View className={cn('flex flex-col max-h-[180px] my-5', className)}>
       <FlatList
         data={rows}
-        scrollEnabled={true} // Enable scrolling
-        showsVerticalScrollIndicator={true} // Show scroll indicator
+        scrollEnabled={true}
+        persistentScrollbar={true}
+        showsVerticalScrollIndicator={true}
         renderItem={({ item: row }) => (
           <View className="flex flex-row justify-between mb-4">
             {row.map((time) => (
