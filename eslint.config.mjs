@@ -4,6 +4,7 @@ import tseslint from 'typescript-eslint';
 import pluginReact from 'eslint-plugin-react';
 import prettierConfig from 'eslint-config-prettier';
 import prettierPlugin from 'eslint-plugin-prettier';
+import unusedImports from 'eslint-plugin-unused-imports';
 
 export default [
   { files: ['**/*.{js,mjs,cjs,ts,jsx,tsx}'] },
@@ -24,11 +25,21 @@ export default [
   },
   {
     ignores: ['node_modules/', 'android/', 'ios/', 'build/'],
-    plugins: { prettier: prettierPlugin },
+    plugins: { prettier: prettierPlugin, 'unused-imports': unusedImports },
     rules: {
       'react/react-in-jsx-scope': 'off',
       'react-native/no-inline-styles': 'off',
       'prettier/prettier': 'error',
+      'unused-imports/no-unused-imports': 'error',
+      'unused-imports/no-unused-vars': [
+        'warn',
+        {
+          vars: 'all',
+          varsIgnorePattern: '^_',
+          args: 'after-used',
+          argsIgnorePattern: '^_',
+        },
+      ],
     },
     settings: {
       react: {
