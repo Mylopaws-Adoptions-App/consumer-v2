@@ -1,21 +1,49 @@
 import React, { createContext, useContext, useState } from 'react';
-import { IntracityStep2FormType } from '@/lib/zod/intracity-travel.validations';
+import { IntracityStop } from '@/lib/zod/intracity-travel.validations';
+
+export type RideType = 'HATCHBACK' | 'SUV' | 'VAN';
+
+export type RideOptions = {
+  optionValue: RideType;
+  actualPrice: number;
+  discount: number;
+  discountedPrice: number;
+};
 
 type IntracityContextType = {
-  formData: IntracityStep2FormType | null;
-  setFormData: (data: IntracityStep2FormType) => void;
+  petId: string | null;
+  setPetId: (petId: string) => void;
+  stops: IntracityStop[] | null;
+  setStops: (data: IntracityStop[]) => void;
+  rideType: RideType | null;
+  setRideType: (data: RideType) => void;
 };
 
 const IntracityContext = createContext<IntracityContextType>({
-  formData: null,
-  setFormData: () => {},
+  petId: null,
+  setPetId: () => {},
+  stops: null,
+  setStops: () => {},
+  rideType: null,
+  setRideType: () => {},
 });
 
 export function IntracityProvider({ children }: { children: React.ReactNode }) {
-  const [formData, setFormData] = useState<IntracityStep2FormType | null>(null);
+  const [petId, setPetId] = useState<string | null>(null);
+  const [rideType, setRideType] = useState<RideType | null>(null);
+  const [stops, setStops] = useState<IntracityStop[] | null>(null);
 
   return (
-    <IntracityContext.Provider value={{ formData, setFormData }}>
+    <IntracityContext.Provider
+      value={{
+        petId,
+        setPetId,
+        stops,
+        setStops,
+        rideType,
+        setRideType,
+      }}
+    >
       {children}
     </IntracityContext.Provider>
   );

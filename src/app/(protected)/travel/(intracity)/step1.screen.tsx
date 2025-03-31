@@ -1,4 +1,4 @@
-import { View, Text, TouchableOpacity, FlatList, Image } from 'react-native';
+import { FlatList, Image, Text, TouchableOpacity, View } from 'react-native';
 import React from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { DatePicker } from '@/components/ui/date-picker';
@@ -13,14 +13,17 @@ import {
 import { zodResolver } from '@hookform/resolvers/zod';
 import { MylopawsTextButton } from '@/components/ui/text-button';
 import { router } from 'expo-router';
+import { useIntracityContext } from '@/utils/nav-utils';
 
 export default function IntracityStep1Screen() {
+  const { setPetId } = useIntracityContext();
   const form = useForm<IntracityStep1FormType>({
     resolver: zodResolver(intracityStep1FormSchema),
     mode: 'onChange',
   });
 
   const today = new Date();
+  const todayDate = today.toDateString();
 
   const combineDateAndTime = (date: Date, time: Date): Date => {
     const combinedDate = new Date(date);
@@ -29,11 +32,11 @@ export default function IntracityStep1Screen() {
   };
 
   function onSubmit(data: IntracityStep1FormType) {
+    setPetId(data.petId);
     router.push({
       pathname: './step2.screen',
       params: {
         dateTime: data.dateTime.toISOString(),
-        petId: data.petId,
       },
     });
   }
@@ -47,13 +50,18 @@ export default function IntracityStep1Screen() {
           render={({ field: { value, onChange } }) => {
             const startTime = (() => {
               const date = new Date();
-              date.setHours(9, 0, 0, 0);
+              const dateString = date.toDateString();
+              if (dateString === todayDate) {
+                date.setHours(date.getHours() + 2, 0, 0, 0);
+              } else {
+                date.setHours(9, 0, 0, 0);
+              }
               return date;
             })();
 
             const endTime = (() => {
               const date = new Date();
-              date.setHours(17, 0, 0, 0);
+              date.setHours(20, 0, 0, 0);
               return date;
             })();
 

@@ -24,11 +24,10 @@ export const intracityStop = z
     }
   });
 
-export const intracityStep2FormSchema = z
-  .object({
-    stops: z.array(intracityStop),
-  })
-  .merge(intracityStep1FormSchema);
+export const intracityStep2FormSchema = z.object({
+  stops: z.array(intracityStop),
+});
 
 export type IntracityStep1FormType = z.infer<typeof intracityStep1FormSchema>;
 export type IntracityStep2FormType = z.infer<typeof intracityStep2FormSchema>;
+export type IntracityStop = z.infer<typeof intracityStop>;

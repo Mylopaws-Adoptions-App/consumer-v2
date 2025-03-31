@@ -47,22 +47,22 @@ export const travelCategories: Record<
   intracity: {
     value: 'intracity',
     label: 'Intracity',
-    route: '/travel',
+    route: '/(protected)/travel/(intracity)/step1.screen',
   },
   outStation: {
     value: 'out-station',
     label: 'Out Station',
-    route: '/travel/out-station',
+    route: '/(protected)/travel/out-station',
   },
   trains: {
     value: 'trains',
     label: 'Trains',
-    route: '/travel/trains',
+    route: '/(protected)/travel/trains',
   },
   flights: {
     value: 'flights',
     label: 'Flights',
-    route: '/travel/flights',
+    route: '/(protected)/travel/flights',
   },
 };
 

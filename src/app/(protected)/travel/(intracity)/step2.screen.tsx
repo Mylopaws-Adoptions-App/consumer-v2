@@ -12,14 +12,12 @@ import { StopSelector } from '@/components/stop-selector';
 import { useIntracityContext } from '@/utils/nav-utils';
 
 export default function IntracityStep2Screen() {
-  const params = useLocalSearchParams<{ dateTime: string; petId: string }>();
-  const { setFormData } = useIntracityContext();
+  const params = useLocalSearchParams<{ dateTime: string }>();
+  const { setStops } = useIntracityContext();
   const form = useForm<IntracityStep2FormType>({
     resolver: zodResolver(intracityStep2FormSchema),
     mode: 'onChange',
     defaultValues: {
-      dateTime: new Date(params.dateTime),
-      petId: params.petId,
       stops: [
         {
           place: null,
@@ -47,7 +45,7 @@ export default function IntracityStep2Screen() {
       return;
     }
     const data = form.getValues();
-    setFormData(data);
+    setStops(data.stops);
     console.log('data', JSON.stringify(data, null, 4));
     router.push({
       pathname: './step3.screen',
@@ -70,9 +68,6 @@ export default function IntracityStep2Screen() {
             field={field}
             isLast={index === fieldArray.fields.length - 1}
             insertStop={() => {
-              if (fieldArray.fields[index].place === null) {
-                return;
-              }
               const currentTime = fieldArray.fields[index].pickupTime;
               const newTime = new Date(currentTime).setHours(
                 currentTime.getHours() + 2
